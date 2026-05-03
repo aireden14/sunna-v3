@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sunna Smile | Премиальная Стоматология V3</title>
+    
+    <!-- Meta Tags for SEO & Social Sharing -->
+    <meta name="description" content="Премиальная стоматология в Астане. Имплантация Straumann, виниры E.max, лечение во сне. Швейцарские стандарты качества.">
+    <meta property="og:title" content="Sunna Smile | Премиальная Стоматология">
+    <meta property="og:description" content="Создаем улыбки, которые меняют жизнь. Запишитесь на консультацию сегодня.">
+    <meta property="og:image" content="./images/clinic.jpg">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind for rapid, clean styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --clinic-500: #3b82f6;
+            --clinic-600: #2563eb;
+            --clinic-900: #1e3a8a;
+            --clinic-950: #172554;
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #05060f;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-strong {
+            background: rgba(10, 15, 30, 0.7);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #05060f; }
+        ::-webkit-scrollbar-thumb { background: #1e3a8a; border-radius: 10px; }
+
+        .btn-apple-primary {
+            background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 18px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-apple-primary:active { transform: scale(0.96); }
+
+        .btn-apple-glass {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 18px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        /* Language Switcher */
+        .lang-switch {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 99px;
+            padding: 4px;
+            display: flex;
+            gap: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .lang-btn {
+            padding: 6px 12px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: black;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        
+        .slider-container {
+            position: relative;
+            aspect-ratio: 16/10;
+            border-radius: 2rem;
+            overflow: hidden;
+            cursor: ew-resize;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Nav -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-4 pt-6 pointer-events-none">
+        <nav class="max-w-4xl mx-auto glass rounded-[2.5rem] px-6 h-16 flex items-center justify-between pointer-events-auto">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-blue-600 rounded-xl flex items-center justify-center font-black text-white text-sm shadow-lg shadow-blue-600/30">S</div>
+                <span class="font-extrabold tracking-tight text-lg">Sunna <span class="text-blue-500">Smile</span></span>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="lang-switch">
+                    <button onclick="setLanguage('ru')" id="btn-ru" class="lang-btn active">RU</button>
+                    <button onclick="setLanguage('kz')" id="btn-kz" class="lang-btn">KZ</button>
+                </div>
+                <a href="tel:+77750000000" class="md:hidden w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z"/></svg>
+                </a>
+                <a href="#quiz" class="hidden md:flex btn-apple-primary px-6 py-2 text-sm h-10">
+                    <span data-t="nav.booking">Записаться</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-44 pb-20 px-6 min-h-screen flex flex-col items-center justify-center text-center overflow-hidden">
+        <!-- Animated Background Blobs -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-blue-600/20 rounded-full blur-[120px] -z-10 animate-pulse"></div>
+        <div class="absolute top-1/3 left-1/4 w-[300px] h-[300px] bg-purple-600/15 rounded-full blur-[100px] -z-10"></div>
+
+        <span class="inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-[10px] md:text-xs font-bold uppercase tracking-[0.25em] text-white/40 border border-white/10 mb-10" data-t="hero.tagline">
+            Премиальная стоматология для вас и ваших родителей
+        </span>
+        
+        <h1 class="text-[44px] md:text-[90px] font-black leading-[1] tracking-tighter mb-8 max-w-5xl">
+            <span class="bg-gradient-to-b from-white to-white/50 bg-clip-text text-transparent" data-t="hero.title_part1">Революция</span> 
+            <span class="text-blue-500" data-t="hero.title_part2">вашей улыбки</span>
+        </h1>
+        
+        <p class="max-w-2xl text-[17px] md:text-[22px] text-white/50 leading-relaxed mb-12 text-balance" data-t="hero.desc">
+            Создаем улыбки, которые меняют жизнь. Швейцарские стандарты качества, цифровая точность и эстетика премиум-класса. Лечение во сне — без боли и стресса.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto px-6">
+            <button onclick="openQuiz()" class="btn-apple-primary w-full sm:w-auto h-16 text-lg px-10 shadow-blue-600/40">
+                <span data-t="hero.cta">Записаться на консультацию</span>
+            </button>
+            <a href="#implantology" class="btn-apple-glass w-full sm:w-auto h-16 text-lg px-10" data-t="nav.implantology">
+                Имплантология
+            </a>
+        </div>
+
+        <div class="mt-20 flex flex-wrap items-center justify-center gap-x-10 gap-y-6 text-[13px] font-bold text-white/30 uppercase tracking-widest">
+            <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <span>4.9 · 1200+ <span data-t="hero.stats_patients">Пациентов</span></span>
+            </div>
+            <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-blue-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>10 <span data-t="hero.stats_experience">Лет опыта</span></span>
+            </div>
+            <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-blue-500" fill="currentColor" viewBox="0 0 24 24"><path d="M20 7h-9l-3-3H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm-2 10H6v-2h12v2zm0-4H6v-2h12v2z"/></svg>
+                <span>Straumann · Nobel · 3Shape</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before/After Portfolio -->
+    <section id="cases" class="py-24 px-6 bg-white/[0.02]">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-blue-500 text-xs font-black uppercase tracking-[0.3em] mb-4 block" data-t="nav.cases">Результаты</span>
+                <h2 class="text-3xl md:text-6xl font-black tracking-tight mb-6" data-t="cases.title">Улыбки, которые говорят сами за себя</h2>
+                <p class="text-white/50 text-lg max-w-2xl mx-auto" data-t="cases.desc">Потяните ползунок, чтобы увидеть разницу.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-12 items-center glass-strong p-6 md:p-10 rounded-[3rem]">
+                <div class="slider-container" id="case-slider" 
+                     onmousemove="handleSlider(event, 'case-slider')" 
+                     onmousedown="startSliding(event)" 
+                     onmouseup="stopSliding()" 
+                     onmouseleave="stopSliding()"
+                     ontouchmove="handleSlider(event, 'case-slider')"
+                     ontouchstart="startSliding(event)"
+                     ontouchend="stopSliding()">
+                    
+                    <img id="case-after" src="./images/veneers_after.png" class="absolute inset-0 w-full h-full object-cover">
+                    <div id="case-before-wrap" class="absolute inset-0 w-full h-full overflow-hidden" style="clip-path: inset(0 50% 0 0)">
+                        <img id="case-before" src="./images/veneers_before.png" class="absolute inset-0 w-full h-full object-cover">
+                    </div>
+                    
+                    <div id="slider-handle" class="absolute top-0 bottom-0 w-1 bg-white z-10 shadow-2xl" style="left: 50%">
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white text-black flex items-center justify-center shadow-2xl border-4 border-white/20">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l-4 4 4 4m8-11l4 4-4 4"/></svg>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute top-6 left-6 px-4 py-1.5 bg-black/40 backdrop-blur rounded-full text-[10px] font-black uppercase tracking-widest border border-white/10" data-t="cases.before">ДО</div>
+                    <div class="absolute top-6 right-6 px-4 py-1.5 bg-blue-600/80 backdrop-blur rounded-full text-[10px] font-black uppercase tracking-widest border border-white/10" data-t="cases.after">ПОСЛЕ</div>
+                </div>
+
+                <div class="flex flex-col">
+                    <div class="flex gap-2 mb-6" id="case-dots">
+                        <!-- Dots populated by JS -->
+                    </div>
+                    <div class="text-blue-500 text-xs font-black uppercase tracking-widest mb-4" id="case-tag">Эстетика · 10 зубов</div>
+                    <h3 class="text-3xl md:text-4xl font-bold mb-6 leading-tight" id="case-title">Керамические виниры E.max</h3>
+                    <p class="text-white/60 text-lg leading-relaxed mb-10" id="case-desc">
+                        Преображение за 2 визита. Исправили форму и цвет зубов, создав гармоничную и естественную эстетику.
+                    </p>
+                    <div class="flex gap-4">
+                        <button onclick="prevCase()" class="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-all">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                        <button onclick="nextCase()" class="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-all">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section id="services" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-6xl font-black mb-6" data-t="services.title">Направления экспертизы</h2>
+                <p class="text-white/50 text-lg" data-t="services.desc">От гигиены до сложных реконструкций всей челюсти.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass p-10 rounded-[2.5rem] group hover:bg-white/[0.05] transition-all">
+                    <div class="w-14 h-14 bg-blue-600/10 rounded-2xl flex items-center justify-center text-blue-500 mb-8 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-t="serv.implant.title">Имплантация</h3>
+                    <p class="text-white/50 leading-relaxed" data-t="serv.implant.desc">Швейцарские системы Straumann с пожизненной гарантией. Технологии All-on-4 и All-on-6.</p>
+                </div>
+                <div class="glass p-10 rounded-[2.5rem] group hover:bg-white/[0.05] transition-all">
+                    <div class="w-14 h-14 bg-blue-600/10 rounded-2xl flex items-center justify-center text-blue-500 mb-8 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-t="serv.veneers.title">Виниры</h3>
+                    <p class="text-white/50 leading-relaxed" data-t="serv.veneers.desc">Цифровое моделирование улыбки за 1 визит. Идеальная эстетика и естественный вид.</p>
+                </div>
+                <div class="glass p-10 rounded-[2.5rem] group hover:bg-white/[0.05] transition-all">
+                    <div class="w-14 h-14 bg-blue-600/10 rounded-2xl flex items-center justify-center text-blue-500 mb-8 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-t="serv.sleep.title">Лечение во сне</h3>
+                    <p class="text-white/50 leading-relaxed" data-t="serv.sleep.desc">Безопасная седация для взрослых и детей. Никакого страха и дискомфорта.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Implantology (Process) -->
+    <section id="implantology" class="py-24 px-6 bg-white/[0.02]">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-blue-500 text-xs font-black uppercase tracking-[0.3em] mb-4 block" data-t="nav.implantology">Имплантология</span>
+                <h2 class="text-3xl md:text-6xl font-black tracking-tight mb-8" data-t="impl.title">Швейцарские протоколы лечения</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-8 glass-strong p-4 md:p-8 rounded-[3rem]">
+                <div class="flex flex-col gap-4" id="steps-list">
+                    <!-- Steps populated by JS -->
+                </div>
+                
+                <div class="relative min-h-[400px] overflow-hidden rounded-[2.5rem] bg-black/40 p-8 md:p-12 border border-white/5">
+                    <div id="step-content">
+                        <!-- Content populated by JS -->
+                    </div>
+                    <div class="absolute -right-10 -top-10 text-[180px] font-black text-white/5 leading-none select-none" id="step-number">01</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section id="team" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto text-center mb-16">
+            <h2 class="text-3xl md:text-6xl font-black mb-6" data-t="team.title">Врачи, которым доверяют</h2>
+            <p class="text-white/50 text-lg" data-t="team.desc">Познакомьтесь с теми, кто создаст вашу новую улыбку.</p>
+        </div>
+
+        <!-- Director Highlight -->
+        <div class="max-w-5xl mx-auto glass p-8 md:p-16 rounded-[4rem] flex flex-col md:flex-row items-center gap-12 mb-20 border-blue-600/20">
+            <div class="shrink-0 relative group">
+                <div class="absolute -inset-2 bg-blue-600/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-all"></div>
+                <img src="./images/team/askhat_new.png" class="w-64 h-64 md:w-80 md:h-80 object-cover rounded-full border-4 border-blue-600 relative">
+            </div>
+            <div class="text-center md:text-left">
+                <div class="flex flex-wrap gap-2 mb-6 justify-center md:justify-start">
+                    <span class="px-4 py-1 bg-blue-600/10 text-blue-400 text-[10px] font-black uppercase tracking-widest rounded-full border border-blue-600/20">Основатель</span>
+                    <span class="px-4 py-1 bg-white/5 text-white/40 text-[10px] font-black uppercase tracking-widest rounded-full border border-white/10">17 лет стажа</span>
+                </div>
+                <h3 class="text-4xl md:text-5xl font-black mb-4">Асхат Кайратович</h3>
+                <div class="text-blue-500 font-bold uppercase tracking-[0.3em] text-xs mb-8">Директор клиники</div>
+                <p class="text-white/60 text-lg italic leading-relaxed">
+                    «Я посвятил 17 лет тому, чтобы возвращать людям радость жизни через здоровье их зубов. Моя миссия — чтобы каждый мой пациент снова мог наслаждаться вкусом любимой еды и чувствовал себя уверенно.»
+                </p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto" id="team-grid">
+            <!-- Team members populated by JS -->
+        </div>
+    </section>
+
+    <!-- Quiz CTA -->
+    <section id="quiz" class="py-24 px-6 relative">
+        <div class="max-w-4xl mx-auto glass-strong p-10 md:p-20 rounded-[4rem] text-center relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-600/20 blur-[80px] rounded-full -mr-32 -mt-32"></div>
+            <div class="relative z-10">
+                <span class="inline-flex items-center gap-2 bg-blue-600/10 text-blue-400 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest border border-blue-600/20 mb-8" data-t="quiz.promo_tag">Бонус 5 000 ₸</span>
+                <h2 class="text-3xl md:text-6xl font-black mb-8 leading-tight" data-t="quiz.promo_title">Получите сертификат на лечение</h2>
+                <p class="text-white/60 text-lg mb-12 max-w-2xl mx-auto" data-t="quiz.promo_desc">Пройдите тест и закрепите бонус на 30 дней.</p>
+                <button onclick="openQuizModal()" class="btn-apple-primary h-20 px-12 text-xl rounded-[2rem] shadow-blue-600/40">
+                    <span data-t="quiz.cta">Пройти тест</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 px-6 bg-white/[0.02]">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row items-end justify-between mb-16 gap-8">
+                <div class="max-w-xl text-center md:text-left">
+                    <h2 class="text-3xl md:text-6xl font-black mb-6" data-t="pricing.title">Честные цены</h2>
+                    <p class="text-white/50 text-lg" data-t="pricing.desc">Мы ценим прозрачность. Никаких скрытых платежей, только честный расчет и удобная рассрочка.</p>
+                </div>
+                <div class="px-8 py-6 glass rounded-[2.5rem] flex items-center gap-6">
+                    <div class="w-14 h-14 bg-amber-500/10 rounded-2xl flex items-center justify-center text-amber-500">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.692C6.603 6.269 6 7.05 6 8c0 .95.603 1.731 1.324 2.216.52.351 1.13.586 1.676.692v1.692a4.523 4.523 0 00-1.676-.692 1 1 0 00-.276 1.981 6.523 6.523 0 012.276.847V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.692C13.397 13.731 14 12.95 14 12c0-.95-.603-1.731-1.324-2.216a6.523 6.523 0 01-1.676-.692V7.408c.547.106 1.157.341 1.676.692a1 1 0 001.112-1.662 6.523 6.523 0 01-2.276-.847V5z"/></svg>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-[10px] font-black uppercase tracking-widest text-white/30">Халяль рассрочка</div>
+                        <div class="text-xl font-black">0% на 24 мес.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="pricing-grid">
+                <!-- Prices populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-6xl font-black mb-8" data-t="faq.title">Вопросы и ответы</h2>
+            </div>
+            <div class="space-y-4" id="faq-list">
+                <!-- FAQ populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 px-6 border-t border-white/5 bg-black">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 text-center md:text-left">
+            <div class="col-span-2">
+                <div class="flex items-center gap-3 mb-8 justify-center md:justify-start">
+                    <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center font-black text-white text-lg">S</div>
+                    <span class="font-extrabold text-2xl">Sunna <span class="text-blue-500">Smile</span></span>
+                </div>
+                <p class="text-white/30 max-w-sm mx-auto md:mx-0 leading-relaxed" data-t="footer.desc">
+                    Премиальная стоматология в Астане. Мы превращаем лечение зубов в искусство комфорта и эстетики.
+                </p>
+            </div>
+            <div>
+                <h5 class="font-black text-xs uppercase tracking-[0.2em] mb-8 text-white/40" data-t="footer.contacts">Контакты</h5>
+                <ul class="space-y-4 text-white/60 font-medium">
+                    <li>+7 775 000 00 00</li>
+                    <li>г. Астана, ул. Примерная 1</li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-black text-xs uppercase tracking-[0.2em] mb-8 text-white/40" data-t="footer.social">Социальные сети</h5>
+                <div class="flex gap-4 justify-center md:justify-start">
+                    <a href="#" class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-blue-600/20 transition-all">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a href="#" class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-blue-600/20 transition-all text-green-500">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="fixed inset-0 z-[60] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-xl" onclick="closeQuizModal()"></div>
+        <div class="relative w-full max-w-xl glass-strong rounded-[3rem] overflow-hidden shadow-2xl">
+            <!-- Progress -->
+            <div class="h-1.5 w-full bg-white/5">
+                <div id="quiz-progress" class="h-full bg-blue-600 transition-all duration-500" style="width: 0%"></div>
+            </div>
+            
+            <div class="p-8 md:p-12">
+                <button onclick="closeQuizModal()" class="absolute top-6 right-6 text-white/40 hover:text-white">✕</button>
+                
+                <div id="quiz-step-container">
+                    <!-- Steps populated by JS -->
+                </div>
+
+                <div id="quiz-success" class="hidden text-center py-10">
+                    <div class="w-20 h-20 bg-green-500/10 text-green-500 rounded-full flex items-center justify-center mx-auto mb-8">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <h3 class="text-3xl font-black mb-4" id="success-title">Бонус ваш!</h3>
+                    <p class="text-white/60 mb-10" id="success-desc">Заберите ваш сертификат на 5 000 ₸ в WhatsApp.</p>
+                    <a id="whatsapp-final-btn" href="#" target="_blank" class="btn-apple-primary w-full justify-center h-16">Забрать бонус в WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Dock Navigation -->
+    <div class="fixed bottom-8 left-0 right-0 z-50 flex justify-center pointer-events-none md:hidden">
+        <div class="glass-strong rounded-full p-2 flex items-center gap-2 pointer-events-auto shadow-2xl border-white/20">
+            <a href="#top" class="w-12 h-12 flex flex-col items-center justify-center text-white/50 hover:text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            </a>
+            <a href="#cases" class="w-12 h-12 flex flex-col items-center justify-center text-white/50 hover:text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            </a>
+            <button onclick="openQuizModal()" class="btn-apple-primary px-6 h-12 text-sm">
+                <span data-t="nav.booking">Записаться</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const TRANSLATIONS = {
+            ru: {
+                "nav.booking": "Записаться",
+                "nav.implantology": "Имплантология",
+                "nav.cases": "Результаты",
+                "hero.tagline": "Премиальная стоматология для вас и ваших родителей",
+                "hero.title_part1": "Революция",
+                "hero.title_part2": "вашей улыбки",
+                "hero.desc": "Создаем улыбки, которые меняют жизнь. Швейцарские стандарты качества, цифровая точность и эстетика премиум-класса. Лечение во сне — без боли и стресса.",
+                "hero.cta": "Записаться на консультацию",
+                "hero.stats_patients": "Пациентов",
+                "hero.stats_experience": "Лет опыта",
+                "cases.title": "Улыбки, которые говорят сами за себя",
+                "cases.desc": "Потяните ползунок, чтобы увидеть разницу.",
+                "cases.before": "ДО",
+                "cases.after": "ПОСЛЕ",
+                "services.title": "Направления экспертизы",
+                "services.desc": "От гигиены до сложных реконструкций всей челюсти.",
+                "serv.implant.title": "Имплантация",
+                "serv.implant.desc": "Швейцарские системы Straumann с пожизненной гарантией. Технологии All-on-4 и All-on-6.",
+                "serv.veneers.title": "Виниры",
+                "serv.veneers.desc": "Цифровое моделирование улыбки за 1 визит. Идеальная эстетика и естественный вид.",
+                "serv.sleep.title": "Лечение во сне",
+                "serv.sleep.desc": "Безопасная седация для взрослых и детей. Никакого страха и дискомфорта.",
+                "impl.title": "Швейцарские протоколы лечения",
+                "team.title": "Врачи, которым доверяют",
+                "team.desc": "Познакомьтесь с теми, кто создаст вашу новую улыбку.",
+                "quiz.promo_tag": "Бонус 5 000 ₸",
+                "quiz.promo_title": "Получите сертификат на лечение",
+                "quiz.promo_desc": "Пройдите тест и закрепите бонус на 30 дней.",
+                "quiz.cta": "Пройти тест",
+                "pricing.title": "Честные цены",
+                "pricing.desc": "Мы ценим прозрачность. Никаких скрытых платежей, только честный расчет и удобная рассрочка.",
+                "faq.title": "Вопросы и ответы",
+                "footer.desc": "Премиальная стоматология в Астане. Мы превращаем лечение зубов в искусство комфорта и эстетики.",
+                "footer.contacts": "Контакты",
+                "footer.social": "Социальные сети"
+            },
+            kz: {
+                "nav.booking": "Жазылу",
+                "nav.implantology": "Имплантология",
+                "nav.cases": "Нәтижелер",
+                "hero.tagline": "Сіз бен ата-анаңызға арналған премиум стоматология",
+                "hero.title_part1": "Күлкіңіздің",
+                "hero.title_part2": "революциясы",
+                "hero.desc": "Өмірді өзгертетін күлкі сыйлаймыз. Швейцариялық сапа стандарттары, цифрлық дәлдік және премиум-класс эстетикасы. Ұйқыдағы емдеу — ауырсынусыз және стресссіз.",
+                "hero.cta": "Консультацияға жазылу",
+                "hero.stats_patients": "Пациенттер",
+                "hero.stats_experience": "Жыл тәжірибе",
+                "cases.title": "Өздігінен сөйлейтін күлкілер",
+                "cases.desc": "Айырмашылықты көру үшін жүгірткіні тартыңыз.",
+                "cases.before": "ДЕЙІН",
+                "cases.after": "КЕЙІН",
+                "services.title": "Біздің сараптама бағыттары",
+                "services.desc": "Гигиенадан бастап бүкіл жақ сүйегін күрделі қайта құруға дейін.",
+                "serv.implant.title": "Имплантация",
+                "serv.implant.desc": "Швейцариялық Straumann импланттары, өмірлік кепілдік. All-on-4 және All-on-6 технологиялары.",
+                "serv.veneers.title": "Винирлер",
+                "serv.veneers.desc": "1 визитте күлкіні цифрлық модельдеу. Мінсіз эстетика және табиғи көрініс.",
+                "serv.sleep.title": "Ұйқыда емдеу",
+                "serv.sleep.desc": "Ересектер мен балаларға арналған қауіпсіз седация. Қорқыныш пен қолайсыздықсыз.",
+                "impl.title": "Швейцариялық емдеу хаттамалары",
+                "team.title": "Сенім білдіретін дәрігерлер",
+                "team.desc": "Жаңа күлкіңізді жасайтын мамандармен танысыңыз.",
+                "quiz.promo_tag": "Бонус 5 000 ₸",
+                "quiz.promo_title": "Емделуге сертификат алыңыз",
+                "quiz.promo_desc": "Тесттен өтіп, бонусты 30 күнге бекітіңіз.",
+                "quiz.cta": "Тесттен өту",
+                "pricing.title": "Әділ бағалар",
+                "pricing.desc": "Біз ашықтықты бағалаймыз. Ешқандай жасырын төлемдер жоқ, тек әділ есеп және ыңғайлы бөліп төлеу.",
+                "faq.title": "Сұрақтар мен жауаптар",
+                "footer.desc": "Астанадағы премиум стоматология. Біз тіс емдеуді жайлылық пен эстетика өнеріне айналдырамыз.",
+                "footer.contacts": "Контактілер",
+                "footer.social": "Әлеуметтік желілер"
+            }
+        };
+
+        const TEAM = {
+            ru: [
+                { name: "Доктор Арман", role: "Хирург-имплантолог", desc: "Провел более 5,000 успешных операций. Обучался в Швейцарии (Straumann).", image: "./images/team/arman.png" },
+                { name: "Доктор Асель", role: "Терапевт, эндодонтист", desc: "Ювелирная работа с каналами под микроскопом. Спасает то, что другие удаляют.", image: "./images/team/asel.png" },
+                { name: "Доктор Айдана", role: "Ортопед, эстетист", desc: "Создает керамические виниры E.max. Проектирует улыбки в 3D.", image: "./images/team/aidana.png" }
+            ],
+            kz: [
+                { name: "Арман дәрігер", role: "Хирург-имплантолог", desc: "5 000-нан астам сәтті ота жасады. Швейцарияда (Straumann) білім алған.", image: "./images/team/arman.png" },
+                { name: "Әсел дәрігер", role: "Терапевт, эндодонтист", desc: "Микроскоппен арналарды емдеудегі зергерлік жұмыс. Тісті сақтап қалады.", image: "./images/team/asel.png" },
+                { name: "Айдана дәрігер", role: "Ортопед, эстетист", desc: "E.max керамикалық винирлерін жасайды. Күлкіні 3D форматта жобалайды.", image: "./images/team/aidana.png" }
+            ]
+        };
+
+        const PRICING = {
+            ru: [
+                { title: "Коронка (цирконий)", desc: "Премиум эстетика E.max", price: "от 120 000 ₸" },
+                { title: "Имплант Straumann", desc: "Швейцария, пожизненно", price: "от 280 000 ₸" },
+                { title: "Виниры E.max", desc: "Цифровая эстетика", price: "от 150 000 ₸" },
+                { title: "Лечение под микроскопом", desc: "Ювелирная точность", price: "от 45 000 ₸" }
+            ],
+            kz: [
+                { title: "Коронка (цирконий)", desc: "E.max премиум эстетикасы", price: "120 000 ₸ бастап" },
+                { title: "Straumann импланты", desc: "Швейцария, өмірлік", price: "280 000 ₸ бастап" },
+                { title: "E.max винирлері", desc: "Цифрлық эстетика", price: "150 000 ₸ бастап" },
+                { title: "Микроскоппен емдеу", desc: "Зергерлік дәлдік", price: "45 000 ₸ бастап" }
+            ]
+        };
+
+        const CASES = [
+            { id: "veneers", ru: { title: "Керамические виниры E.max", tag: "Эстетика · 10 зубов", desc: "Преображение за 2 визита. Исправили форму и цвет зубов." }, kz: { title: "E.max керамикалық винирлері", tag: "Эстетика · 10 тіс", desc: "2 визиттегі өзгеріс. Тістердің пішіні мен түсін түзеттік." }, before: "./images/veneers_before.png", after: "./images/veneers_after.png" },
+            { id: "implant", ru: { title: "Имплантация All-on-4", tag: "Имплантология · Nobel", desc: "Восстановление всех зубов за 1 день. Вернули возможность комфортно жевать." }, kz: { title: "All-on-4 имплантациясы", tag: "Имплантология · Nobel", desc: "1 күнде барлық тістерді қалпына келтіру. Шайнау мүмкіндігін қайтардық." }, before: "./images/implant_before.png", after: "./images/implant_after.png" }
+        ];
+
+        const IMPLANT_STEPS = {
+            ru: [
+                { title: "3D-диагностика", time: "30 мин", desc: "Создаем цифровой двойник вашей челюсти.", image: "./images/implant_step1.png" },
+                { title: "План лечения", time: "45 мин", desc: "Фиксируем точную стоимость и даем гарантию.", image: "./images/implant_step2.png" },
+                { title: "Установка импланта", time: "60 мин", desc: "Точность до миллиметра без боли.", image: "./images/implant_step3.png" },
+                { title: "Идеальная коронка", time: "1 визит", desc: "Премиум цирконий. Как свои зубы.", image: "./images/implant_step4.png" }
+            ],
+            kz: [
+                { title: "3D-диагностика", time: "30 мин", desc: "Жақ сүйегіңіздің цифрлық телқожасын жасаймыз.", image: "./images/implant_step1.png" },
+                { title: "Емдеу жоспары", time: "45 мин", desc: "Нақты құнын бекітіп, кепілдік береміз.", image: "./images/implant_step2.png" },
+                { title: "Имплант орнату", time: "60 мин", desc: "Ауырсынусыз миллиметрлік дәлдік.", image: "./images/implant_step3.png" },
+                { title: "Мінсіз коронка", time: "1 визит", desc: "Премиум цирконий. Өз тісіңіздей.", image: "./images/implant_step4.png" }
+            ]
+        };
+
+        const FAQS = {
+            ru: [
+                { q: "А имплантация — это больно?", a: "Абсолютно нет. Мы используем современную компьютерную анестезию и седацию (лечение во сне). Вы ничего не почувствуете." },
+                { q: "Приживется ли имплант?", a: "Приживаемость швейцарских имплантов Straumann составляет 99.8%. Мы даем юридическую гарантию." },
+                { q: "Сколько времени занимает установка?", a: "Хирургическая часть занимает около 15-20 минут на один имплант. All-on-4 — около 3 часов." }
+            ],
+            kz: [
+                { q: "Имплантация ауыр ма?", a: "Мүлдем жоқ. Біз заманауи компьютерлік анестезияны және седацияны қолданамыз. Сіз ештеңе сезбейсіз." },
+                { q: "Имплант жерсіне ме?", a: "Straumann импланттарының жерсінуі 99.8% құрайды. Біз заңды кепілдік береміз." },
+                { q: "Орнату қанша уақыт алады?", a: "Бір имплантқа 15-20 минут кетеді. All-on-4 — шамамен 3 сағат." }
+            ]
+        };
+
+        const QUIZ = {
+            ru: {
+                steps: [
+                    { title: "Для кого вы ищете лечение?", options: ["Для себя", "Для родителей", "Для близких", "Для детей"] },
+                    { title: "Что вас беспокоит больше всего?", options: ["Отсутствует один или несколько зубов", "Не устраивает эстетика (цвет, форма)", "Нужна просто чистка", "Полное отсутствие зубов"] },
+                    { title: "Когда планируете визит?", options: ["Как можно скорее", "В течение месяца", "Пока прицениваюсь"] }
+                ],
+                success: "Бонус закреплен!",
+                btn: "Забрать в WhatsApp"
+            },
+            kz: {
+                steps: [
+                    { title: "Емдеуді кімге іздеп жүрсіз?", options: ["Өзіме", "Ата-анама", "Жақындарыма", "Балаларға"] },
+                    { title: "Сізді не көбірек мазалайды?", options: ["Тіс жоқ", "Эстетикасы ұнамайды", "Тек тазалау керек", "Тістері мүлдем жоқ"] },
+                    { title: "Келуді қашан жоспарлайсыз?", options: ["Мүмкіндігінше тезірек", "Бір ай ішінде", "Әзірге біліп жүрмін"] }
+                ],
+                success: "Бонус бекітілді!",
+                btn: "WhatsApp-тан алу"
+            }
+        };
+
+        let currentLanguage = 'ru';
+        let currentCaseIdx = 0;
+        let activeStepIdx = 0;
+        let isSliding = false;
+        
+        // --- Language Engine ---
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            document.querySelectorAll('[data-t]').forEach(el => {
+                const key = el.getAttribute('data-t');
+                if (TRANSLATIONS[lang][key]) el.innerText = TRANSLATIONS[lang][key];
+            });
+            
+            document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+            document.getElementById('btn-kz').classList.toggle('active', lang === 'kz');
+            
+            renderTeam();
+            renderPricing();
+            renderCases();
+            renderSteps();
+            renderFAQ();
+        }
+
+        // --- Team ---
+        function renderTeam() {
+            const grid = document.getElementById('team-grid');
+            grid.innerHTML = TEAM[currentLanguage].map(m => `
+                <div class="glass p-8 rounded-[3rem] group hover:bg-white/5 transition-all">
+                    <img src="${m.image}" class="w-40 h-40 mx-auto object-cover rounded-full mb-8 grayscale group-hover:grayscale-0 transition-all">
+                    <h3 class="text-2xl font-bold mb-2">${m.name}</h3>
+                    <div class="text-blue-500 font-bold uppercase tracking-widest text-[10px] mb-4">${m.role}</div>
+                    <p class="text-white/40 text-sm leading-relaxed">${m.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        // --- Pricing ---
+        function renderPricing() {
+            const grid = document.getElementById('pricing-grid');
+            grid.innerHTML = PRICING[currentLanguage].map(p => `
+                <div class="bg-white/5 p-8 rounded-[2.5rem] flex items-center justify-between border border-white/5 hover:bg-white/10 transition-all cursor-pointer">
+                    <div class="text-left">
+                        <h4 class="text-xl font-bold mb-1">${p.title}</h4>
+                        <p class="text-sm text-white/30">${p.desc}</p>
+                    </div>
+                    <div class="text-2xl font-black text-blue-400">${p.price}</div>
+                </div>
+            `).join('');
+        }
+
+        // --- Cases (Before/After) ---
+        function renderCases() {
+            const c = CASES[currentCaseIdx];
+            const data = c[currentLanguage];
+            document.getElementById('case-tag').innerText = data.tag;
+            document.getElementById('case-title').innerText = data.title;
+            document.getElementById('case-desc').innerText = data.desc;
+            document.getElementById('case-before').src = c.before;
+            document.getElementById('case-after').src = c.after;
+            
+            const dots = document.getElementById('case-dots');
+            dots.innerHTML = CASES.map((_, i) => `
+                <div class="h-1.5 rounded-full transition-all duration-300 ${i === currentCaseIdx ? 'w-10 bg-blue-500' : 'w-4 bg-white/10'}"></div>
+            `).join('');
+        }
+
+        function nextCase() { currentCaseIdx = (currentCaseIdx + 1) % CASES.length; renderCases(); }
+        function prevCase() { currentCaseIdx = (currentCaseIdx - 1 + CASES.length) % CASES.length; renderCases(); }
+
+        // --- Implantology Steps ---
+        function renderSteps() {
+            const list = document.getElementById('steps-list');
+            const data = IMPLANT_STEPS[currentLanguage];
+            list.innerHTML = data.map((s, i) => `
+                <button onclick="setActiveStep(${i})" class="w-full text-left p-4 rounded-3xl border transition-all flex items-center gap-4 ${i === activeStepIdx ? 'border-blue-500 bg-blue-600 text-white' : 'border-white/5 bg-white/5'}">
+                    <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center font-bold">${i + 1}</div>
+                    <div class="flex-1">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-sm">${s.title}</span>
+                            <span class="text-[10px] opacity-40">${s.time}</span>
+                        </div>
+                    </div>
+                </button>
+            `).join('');
+
+            const content = document.getElementById('step-content');
+            const active = data[activeStepIdx];
+            content.innerHTML = `
+                <h3 class="text-3xl md:text-5xl font-black mb-6 leading-tight">${active.title}</h3>
+                <p class="text-white/60 text-lg leading-relaxed mb-8">${active.desc}</p>
+                <img src="${active.image}" class="w-full h-48 md:h-64 object-cover rounded-3xl border border-white/10">
+            `;
+            document.getElementById('step-number').innerText = String(activeStepIdx + 1).padStart(2, '0');
+        }
+
+        function setActiveStep(i) { activeStepIdx = i; renderSteps(); }
+
+        // --- FAQ ---
+        function renderFAQ() {
+            const list = document.getElementById('faq-list');
+            list.innerHTML = FAQS[currentLanguage].map((f, i) => `
+                <div class="glass rounded-[2rem] overflow-hidden">
+                    <button onclick="toggleFAQ(${i})" class="w-full p-6 text-left flex justify-between items-center group">
+                        <span class="font-bold text-lg group-hover:text-blue-400 transition-colors">${f.q}</span>
+                        <div class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center transition-all faq-icon-${i}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+                        </div>
+                    </button>
+                    <div id="faq-ans-${i}" class="hidden px-6 pb-6 text-white/50 leading-relaxed text-sm animate-fade-in">${f.a}</div>
+                </div>
+            `).join('');
+        }
+
+        function toggleFAQ(i) {
+            const el = document.getElementById(`faq-ans-${i}`);
+            const icon = document.querySelector(`.faq-icon-${i}`);
+            const isOpen = !el.classList.contains('hidden');
+            
+            document.querySelectorAll('[id^="faq-ans-"]').forEach(ans => ans.classList.add('hidden'));
+            document.querySelectorAll('[class*="faq-icon-"]').forEach(ic => ic.classList.remove('rotate-180', 'bg-blue-600', 'border-blue-600'));
+
+            if (!isOpen) {
+                el.classList.remove('hidden');
+                icon.classList.add('rotate-180', 'bg-blue-600', 'border-blue-600');
+            }
+        }
+
+        // --- Slider Logic ---
+        function startSliding() { isSliding = true; }
+        function stopSliding() { isSliding = false; }
+        function handleSlider(e, id) {
+            if (!isSliding && e.type !== 'touchstart' && e.type !== 'touchmove') return;
+            const container = document.getElementById(id);
+            const rect = container.getBoundingClientRect();
+            const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+            if (!clientX) return;
+            
+            const x = clientX - rect.left;
+            const pct = Math.max(0, Math.min(100, (x / rect.width) * 100));
+            
+            document.getElementById('case-before-wrap').style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+            document.getElementById('slider-handle').style.left = `${pct}%`;
+        }
+
+        // --- Quiz Logic ---
+        let quizStep = 0;
+        let quizAnswers = [];
+
+        function openQuizModal() {
+            document.getElementById('quiz-modal').classList.remove('opacity-0', 'pointer-events-none');
+            renderQuizStep();
+        }
+
+        function closeQuizModal() {
+            document.getElementById('quiz-modal').classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                quizStep = 0;
+                quizAnswers = [];
+                document.getElementById('quiz-success').classList.add('hidden');
+                document.getElementById('quiz-step-container').classList.remove('hidden');
+            }, 300);
+        }
+
+        function renderQuizStep() {
+            const data = QUIZ[currentLanguage];
+            const step = data.steps[quizStep];
+            const progress = ((quizStep) / data.steps.length) * 100;
+            document.getElementById('quiz-progress').style.width = `${progress}%`;
+
+            const container = document.getElementById('quiz-step-container');
+            container.innerHTML = `
+                <div class="animate-fade-in">
+                    <span class="text-blue-500 font-bold uppercase tracking-widest text-[10px] mb-4 block">Вопрос ${quizStep + 1} / ${data.steps.length}</span>
+                    <h3 class="text-3xl font-black mb-8 leading-tight text-white">${step.title}</h3>
+                    <div class="grid grid-cols-1 gap-3">
+                        ${step.options.map(opt => `
+                            <button onclick="nextQuizStep('${opt}')" class="w-full text-left p-5 rounded-2xl border border-white/5 bg-white/5 hover:border-blue-500 hover:bg-white/10 transition-all font-bold text-sm">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function nextQuizStep(ans) {
+            quizAnswers.push(ans);
+            if (quizStep < QUIZ[currentLanguage].steps.length - 1) {
+                quizStep++;
+                renderQuizStep();
+            } else {
+                showQuizSuccess();
+            }
+        }
+
+        function showQuizSuccess() {
+            document.getElementById('quiz-progress').style.width = `100%`;
+            document.getElementById('quiz-step-container').classList.add('hidden');
+            const success = document.getElementById('quiz-success');
+            success.classList.remove('hidden');
+            
+            const data = QUIZ[currentLanguage];
+            document.getElementById('success-title').innerText = data.success;
+            document.getElementById('success-desc').innerText = data.ru ? "Ваш бонус 5 000 ₸ закреплен. Заберите его сейчас." : "5 000 ₸ бонуңыз бекітілді. Қазір алыңыз.";
+            document.getElementById('whatsapp-final-btn').innerText = data.btn;
+            
+            const msg = encodeURIComponent(`Привет! Я прошел квиз на сайте Sunna Smile.\nМои ответы: ${quizAnswers.join(', ')}\nХочу получить бонус 5 000 ₸.`);
+            document.getElementById('whatsapp-final-btn').href = `https://wa.me/77750000000?text=${msg}`;
+        }
+
+        // Init
+        setLanguage('ru');
+    </script>
+</body>
+</html>
